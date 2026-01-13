@@ -1,0 +1,97 @@
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+
+/*----------------1024--------------------*/
+@media (max-width:1024px) {
+    /*-------------HEADER------------*/
+    header {
+        .menu_completo {
+            min-width: 57%;
+            .nav {
+                .nav_list {
+                    font-size: smaller;
+                    .submenu {
+                        &>ul {
+                            font-size:smaller;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    
+    main {
+        section {
+            .container {
+                .row {
+                    .col {
+                        div{
+                            .gallery {
+                                /*-----------PORTFOLIO GENERAL 1024----------*/
+                                grid-template-columns: repeat(3, 200px);
+                                grid-template-areas:
+                                    "portafolio1 portafolio2 portafolio3"
+                                    "portafolio4 portafolio5 portafolio6"
+                                    "portafolio7 portafolio8 portafolio9"
+                                    "portafolio10 portafolio11 portafolio12";
+                                width: 100%;
+                                justify-content: center;
+
+                                div{
+                                    .img_ajustada_port {
+                                        @include mix.ajuste_de_imagen(200px, 200px, 50%, 50%);
+                                    }
+                                }
+                            }
+                        }
+
+                        .flex_center{
+                            div{
+                                .form_contact{
+                                    /*----------- --CONTACT--1024------------*/
+                                    max-width: 50%;
+                                    font-size: medium;
+                                
+                                    ul {
+                                        li {
+                                            display: flex;
+                                            width: 600px;
+                                            label {
+                                                font-size: medium;
+                                                width: 100px;
+                                            }
+                                            #mensaje{
+                                                width: 70%;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+footer{
+    .container{
+        .row{
+            .col{
+                .center{
+                    div{
+                        .icon {
+                            /* -------------FOOTER-----1024----------*/
+                            height: 35px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+

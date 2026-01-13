@@ -1,0 +1,204 @@
+@use "sass:map";
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+@use '../utilities/maps';
+
+/* -------------MAIN-------------- */
+main {
+    .mostrador{
+        .container{
+            background-color: gray;
+            .grid{
+                display: grid;
+                gap: 5rem;
+                max-width: 1300px;
+                margin: auto;
+                grid-template-columns: repeat (3, 280px);
+                .items{
+                    border: solid thin blue;
+                    img{
+                        width: 100%;
+                        height: 170px;
+                    }
+                }
+            }
+        }
+    }
+    section {
+        .container{
+            .row{
+                .col{
+                    div {
+                        .gallery {
+                            /*-------------GALERIAS-----*/
+                            display: grid;
+                            padding-top: 3rem;
+                            grid-template-columns: repeat(4, 320px);
+                            gap: 5px;
+                            grid-template-areas:
+                                "portafolio1 portafolio2 portafolio3 portafolio4"
+                                "portafolio5 portafolio6 portafolio7 portafolio8"
+                                "portafolio9 portafolio10 portafolio11 portafolio12";
+                            width: 100%;
+                            justify-content: center;
+
+
+                            div {
+                                .img_ajustada_port {
+                                    @include mix.ajuste_de_imagen(100%, 300px, 50%, 50%);
+                                }
+                            }
+
+                            .triciclo {
+                                grid-area: portafolio1;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .auto {
+                                grid-area: portafolio2;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .mario {
+                                grid-area: portafolio3;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .pizzeria_otro {
+                                grid-area: portafolio4;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .pizzeria {
+                                grid-area: portafolio5;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .bota {
+                                grid-area: portafolio6;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .electrica {
+                                grid-area: portafolio7;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+
+                            .chancador {
+                                grid-area: portafolio8;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+                            .chancador2 {
+                                grid-area: portafolio9;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+                            .accidente {
+                                grid-area: portafolio10;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+                            .galpon1 {
+                                grid-area: portafolio11;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+                            .galpon2 {
+                                grid-area: portafolio12;
+                                >:hover{
+                                    animation: customAn1 1s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both;
+                                }
+                            }
+                        }
+                    }
+
+                    .flex_center {
+                        @extend %center_flex;
+
+                        div {
+                            .form_contact {
+                                /*-------------FORMULARIO DE CONTACTO----------------*/
+                                font-size: larger;
+                                padding-top: 3rem;
+                                position: relative;
+                                text-align: left;
+                                max-width: 100%;
+                                box-sizing: border-box;
+                                /* Incluye padding y borde en el cálculo del ancho */
+
+                                input:focus {
+                                    background-color: map.get(maps.$colores, focus);
+                                }
+
+                                ul {
+                                    list-style: none;
+                                    li {
+                                        display: flex;
+                                        label {
+                                            font-size: larger;
+                                            color: map.get(maps.$colores, used);
+                                            width: 210px;
+
+                                            .name::after {
+                                                content: '*';
+                                                color: brown;
+                                            }
+
+                                            .mail::after {
+                                                content: '*';
+                                                color: brown;
+                                            }
+
+                                            .subject::after {
+                                                content: '*';
+                                                color: brown;
+                                            }
+
+                                            .message::after {
+                                                content: '*';
+                                                color: brown;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .separacion{
+                        padding-top: 3rem;
+                    }
+                    
+                    div {
+                        .edit_links_inicio {
+                            /*--LINKS MAIN---*/
+                            @extend %edit_links_gral;
+                            font-size: medium;
+                            text-align: left;
+                            margin-left: 3.0rem;
+                            font-size: medium;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

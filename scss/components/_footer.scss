@@ -1,0 +1,27 @@
+@use '../utilities/extend';
+
+/* -------------FOOTER---------------*/
+footer{
+    .container{
+        .row{
+            .col{
+                .center{
+                    border-top: 1px solid #999; /* Crea una línea solo arriba */
+                    padding-top: 3rem;
+                    margin: 3rem 2rem 0rem 2rem;
+                    @extend %center;
+                    div{
+                        .icon {
+                            height: 45px;
+                        }
+                    }
+                    span {
+                        color: azure;
+                    }
+                }
+            }
+        }
+    }
+}
+
+

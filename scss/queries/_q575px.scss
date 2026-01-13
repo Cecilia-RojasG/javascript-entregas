@@ -1,0 +1,117 @@
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+
+/*----------------575--------------------*/
+
+@media (max-width:575px) {
+
+    /*-------------MAIN------------*/
+    main {
+        .highsquare{
+            .container-fluid{
+                .row{
+                    .col{
+                        .config_margin_txt {
+                            margin-left: 0.1rem;
+                            h1 {
+                                margin-right: 0.1rem;
+                            }
+                            p {
+                                margin-left: 0.5rem;
+                                margin-right: 0.01rem;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        section {
+            .container {
+                .row {
+                    .col {
+                        div{
+                            .gallery {
+                                /* Ajuste para la grilla */
+                                grid-template-columns: repeat(2, 190px);
+                                grid-template-areas:
+                                    "portafolio1 portafolio2"
+                                    "portafolio3 portafolio4"
+                                    "portafolio5 portafolio6"
+                                    "portafolio7 portafolio8"
+                                    "portafolio9 portafolio10"
+                                    "portafolio11 portafolio12";
+                                width: 100%;
+                                justify-content: center;
+
+                                div{
+                                    .img_ajustada_port {
+                                        @include mix.ajuste_de_imagen(100%, 190px, 50%, 50%);
+                                    }
+                                }
+                            }
+                        }
+
+                        .config_flex{
+                            /*--------------ABOUT---575--------------*/
+                            flex-direction:column;
+                            justify-content: flex-start;
+                            align-items: flex-start;
+                            .logo {
+                                margin: 0.4rem;
+                                width: 20%;
+
+                            }
+                            .box_txt_about {
+                                @include mix.box_txt(column, fit-content, 100%, txt_about, 0.2rem, 16px);
+                                    margin-left: 0.8rem;
+                                    margin-right: 1.3rem;
+                            }
+                        }
+
+                        .flex_center{
+                            div{
+                                .form_contact{
+                                    /*----------- --CONTACT--380------------*/
+                                    max-width: 50%;
+                                    font-size: small;
+                                
+                                    ul {
+                                        li {
+                                            display: flex;
+                                            width: 300px;
+                                            label {
+                                                font-size: small;
+                                                width: 100px;
+                                            }
+                                            #mensaje{
+                                                width: 61%;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+footer {
+    .container {
+        .row {
+            .col {
+                .center {
+                    div {
+                        .icon {
+                            /* -------------FOOTER---575--------*/
+                            height: 35px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

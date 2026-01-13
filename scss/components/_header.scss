@@ -1,0 +1,85 @@
+@use "sass:map";
+@use '../utilities/extend' as ext;
+@use '../utilities/maps';
+/* -------------HEADER-------------- */
+header {
+    display: flex;
+    padding: 10px 30px;
+    background-color: map.get(maps.$colores,back);
+    justify-content: space-between;
+    align-items: center;
+
+    .img_logo {
+        min-width: 100%;
+        min-height: 100%;
+    }
+    
+    .menu_completo {
+        position: relative;
+        display: inline-block;
+
+        /*Configuracion del menu Hamburguesa */
+        .nav {
+            display: flex;
+            align-items: center;
+            z-index: 999;
+            
+            .cerrar_menu {
+                display: none;
+            }
+            
+            .nav_list {
+                display: flex;
+                gap: 15px;
+                list-style: none;
+
+                /*configuracion del menu*/
+                li{
+                    a{
+                        &:link {
+                            text-decoration: none;
+                            font-weight: 400;
+                            color: map.get(maps.$colores,txt);
+                        }
+                        &:visited {
+                            color: map.get(maps.$colores,used);
+                        }
+
+                        &:hover {
+                            color: map.get(maps.$colores,mora);
+                        }
+
+                        &:active {
+                            background-color: map.get(maps.$colores,highsq_back);
+                            font-weight: bolder;
+                        }
+                    }
+                }     
+
+                .submenu {
+                    position: relative;
+                    
+                    &>ul {
+                        z-index: 999;
+                        display: none;
+                        position: absolute;
+                        top: 16px;
+                        left: 15px;
+                        width: fit-content;
+                        padding: 15px;
+                        background-color: map.get(maps.$colores,back);
+                    }
+
+                    &:hover>ul {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+    .abrir_menu {
+            display: none;
+    }
+}
+
+

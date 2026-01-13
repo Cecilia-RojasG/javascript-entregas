@@ -1,0 +1,105 @@
+@use "sass:map";
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+@use '../utilities/maps';
+
+/*---------------Desde 2561px-----------------*/
+@media (min-width:2561px) {
+    header {
+        .img_logo {
+            /*--------HEADER----2561-----*/
+            max-width: 100%;
+        }
+        .menu_completo {
+            min-width: 40%;
+            .nav {
+                .nav_list {
+                    font-size: xx-large;
+
+                    .submenu {
+                        &>ul {
+                            top: 22px;
+                            font-size: x-large;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    main {
+        .highsquare {
+            .container-fluid {
+                .row {
+                    .col {
+                        .config_margin_txt {
+                            p {
+                                font-size: x-large;
+                            }
+
+                            div {
+                                nav {
+                                    .links_internos {
+                                        gap: 30px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        section {
+            .container {
+                .row {
+                    .col {
+                        .config_flex{
+                            .box_txt_about {
+                                @include mix.box_txt(column, flex-start, 70%, txt_about, 0.8rem, x-large);
+                                p {
+                                    /*----------ABOUT-----2560----*/
+                                    margin-left: 0.5rem;
+                                    margin-right: 1.0rem;
+                                }
+                            }
+                        }
+                        
+                        .flex_center{
+                            div{
+                                .form_contact {
+                                    /*-------------FORMULARIO DE CONTACTO----------------*/
+                                    font-size: large;
+                                    ul {
+                                        li {
+                                            label {
+                                                font-size: large;
+                                                width: 180px;
+                                                }
+                                            }
+                                    }
+                                }
+                            }
+                        }
+
+                        div {
+                            .edit_links {
+                                /*--LINKS MAIN---*/
+                                font-size: large;
+                                margin-bottom: 5px;
+                            }
+
+                            .gallery {
+                                div{
+                                    .img_ajustada_port {
+                                        /*-------------PORTFOLIO GENERAL----------2561-----*/
+                                        @include mix.ajuste_de_imagen(100%, 320px, 50%, 50%);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

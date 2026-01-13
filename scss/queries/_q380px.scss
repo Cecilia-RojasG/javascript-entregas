@@ -1,0 +1,100 @@
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+
+/*----------------380--------------------*/
+
+@media (max-width:380px) {
+
+    main {
+        .highsquare {
+            .container-fluid {
+                .row {
+                    .col {
+                        .config_margin_txt {
+                            margin-left: 0.2rem;
+                            h1 {
+                                margin-right: 0.5rem;
+                            }
+                            p {
+                                margin-left: 1rem;
+                                margin-right: 1rem;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        section {
+            .container {
+                .row {
+                    .col {
+                        div{
+                            .gallery {
+                                /* Ajuste para la grilla */
+                                padding-top: 1.5rem;
+                                grid-template-columns: repeat(2, 150px);
+                                grid-template-areas:
+                                    "portafolio1 portafolio2"
+                                    "portafolio3 portafolio4"
+                                    "portafolio5 portafolio6"
+                                    "portafolio7 portafolio8"
+                                    "portafolio9 portafolio10"
+                                    "portafolio11 portafolio12";
+                                width: 100%;
+                                justify-content: center;
+
+                                div{
+                                    .img_ajustada_port {
+                                        @include mix.ajuste_de_imagen(100%, 150px, 50%, 50%);
+                                    }
+                                }
+                            }
+                        }
+
+                        .flex_center{
+                            div{
+                                .form_contact{
+                                    /*----------- --CONTACT--380------------*/
+                                    max-width: 50%;
+                                    font-size: small;
+                                
+                                    ul {
+                                        li {
+                                            display: flex;
+                                            width: 300px;
+                                            label {
+                                                font-size: small;
+                                                width: 100px;
+                                            }
+                                            #mensaje{
+                                                width: 61%;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    
+    footer{
+        .container{
+            .row{
+                .col{
+                    .center{
+                        div{
+                            .icon {
+                                /* -------------FOOTER---360-------*/
+                                height: 20px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

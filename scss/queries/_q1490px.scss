@@ -1,0 +1,75 @@
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+
+
+/*--------------1490--------------------*/
+/*--------HEADER---------*/
+@media (max-width:1490px) {
+header {
+        .menu_completo {
+            min-width: 52%;
+            .nav {
+                .nav_list {
+                    font-size: medium;
+
+                    .submenu {
+                        &>ul {
+                            top: 18px;
+                            font-size: small;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /*--------------MAIN 1490----------------*/
+    main {
+        .highsquare {
+            .container-fluid {
+                .row {
+                    .col {
+                        .config_margin_txt {
+                            p {
+                                font-size: large;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        section {
+            .container {
+                .row {
+                    .col {       
+                        .flex_center{
+                            div{
+                                .form_contact{
+                                    /*----------- --CONTACT--380------------*/
+                                    max-width: 70%;
+                                    font-size: large;
+                                
+                                    ul {
+                                        li {
+                                            display: flex;
+                                            width: 600px;
+                                            label {
+                                                font-size: large;
+                                                width: 160px;
+                                            }
+                                            #mensaje{
+                                                width: 75%;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

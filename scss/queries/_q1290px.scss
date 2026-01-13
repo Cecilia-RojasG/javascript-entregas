@@ -1,0 +1,71 @@
+@use '../utilities/extend';
+@use '../utilities/mixin.scss' as mix;
+
+/*----------------1290--------------------*/
+@media (max-width:1290px) {
+    header {
+        .menu_completo {
+            min-width: 55%;
+            .nav {
+                .nav_list {
+                    font-size: small;
+
+                    .submenu {
+                        &>ul {
+                            font-size:small;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    main{
+        section {
+            .container {
+                .row {
+                    .col {
+                        div{
+                            .gallery {
+                                /*---------------MAIN 1290--------------------*/
+                                grid-template-columns: repeat(3, 250px);
+                                grid-template-areas:
+                                    "portafolio1 portafolio2 portafolio3"
+                                    "portafolio4 portafolio5 portafolio6"
+                                    "portafolio7 portafolio8 portafolio9"
+                                    "portafolio10 portafolio11 portafolio12";
+                                width: 100%;
+                                justify-content: center;
+
+                                div{
+                                    .img_ajustada_port {
+                                        @include mix.ajuste_de_imagen(250px, 250px, 50%, 50%);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    footer{
+        .container{
+            .row{
+                .col{
+                    .center{
+                        div{
+                            .icon {
+                                /* -------------FOOTER---1290--------*/
+                                height: 30px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
